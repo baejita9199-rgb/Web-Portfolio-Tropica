@@ -7,6 +7,8 @@ import {
   type CSSProperties,
 } from "react";
 import ProductStage from "./ProductStage";
+import StudioCreditPill from "./StudioCreditPill";
+import { STUDIO_SITE_URL } from "@/lib/studio-links";
 
 type Lang = "en" | "th";
 
@@ -151,6 +153,14 @@ const text = {
     email: "Email — placeholder address",
     footer:
       "Independent concept project created for portfolio demonstration. TROPICA CRISP is a fictional brand.",
+    footerStudio: "Built by",
+    studioCredit: {
+      label: "Concept project · Jedsada Studio",
+      labelShort: "Jedsada Studio",
+      expand: "About this project and the studio that built it",
+      work: "See all work",
+      contact: "Start a project",
+    },
   },
   th: {
     skip: "ข้ามไปยังเนื้อหา",
@@ -230,6 +240,14 @@ const text = {
     email: "อีเมล — ที่อยู่ตัวอย่าง",
     footer:
       "โปรเจกต์แนวคิดอิสระ สร้างขึ้นเพื่อแสดงผลงานเท่านั้น TROPICA CRISP เป็นแบรนด์สมมติ",
+    footerStudio: "ออกแบบและพัฒนาโดย",
+    studioCredit: {
+      label: "งานคอนเซปต์ · Jedsada Studio",
+      labelShort: "Jedsada Studio",
+      expand: "เกี่ยวกับงานชิ้นนี้และสตูดิโอที่สร้าง",
+      work: "ดูผลงานทั้งหมด",
+      contact: "คุยเรื่องโปรเจกต์",
+    },
   },
 } as const;
 
@@ -619,9 +637,23 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <p className="footer-disclaimer">{copy.footer}</p>
+          <p className="footer-disclaimer">
+            {copy.footer}{" "}
+            {copy.footerStudio}{" "}
+            <a
+              className="footer-studio-link"
+              href={STUDIO_SITE_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Jedsada Creative Technology Studio
+            </a>
+            .
+          </p>
         </div>
       </footer>
+
+      <StudioCreditPill copy={copy.studioCredit} />
     </div>
   );
 }
