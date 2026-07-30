@@ -248,7 +248,10 @@ export default function Home() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("tropica-lang");
-    if (saved === "th") setLang("th");
+    if (saved !== "th") return;
+
+    const timeoutId = window.setTimeout(() => setLang("th"), 0);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {

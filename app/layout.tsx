@@ -1,43 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import {
-  Anuphan,
-  Bricolage_Grotesque,
-  IBM_Plex_Mono,
-  Mitr,
-  Work_Sans,
-} from "next/font/google";
 import "./globals.css";
-
-const display = Bricolage_Grotesque({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const body = Work_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const thaiBody = Anuphan({
-  variable: "--font-thai-body",
-  subsets: ["thai", "latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const thaiDisplay = Mitr({
-  variable: "--font-thai-display",
-  subsets: ["thai", "latin"],
-  weight: ["500", "600", "700"],
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -78,9 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${body.variable} ${mono.variable} ${thaiBody.variable} ${thaiDisplay.variable}`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
