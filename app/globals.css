@@ -30,7 +30,7 @@ body {
 }
 
 html[lang="th"] body {
-  font-family: var(--font-thai), var(--font-body), sans-serif;
+  font-family: var(--font-thai-body), var(--font-body), sans-serif;
 }
 
 button,
@@ -241,9 +241,20 @@ h3,
 html[lang="th"] h1,
 html[lang="th"] h2,
 html[lang="th"] h3 {
-  font-family: var(--font-thai), sans-serif;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  font-family: var(--font-thai-display), var(--font-thai-body), sans-serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+html[lang="th"] .eyebrow,
+html[lang="th"] .current-flavor,
+html[lang="th"] .step-label,
+html[lang="th"] .mono-caption,
+html[lang="th"] .concept-banner,
+html[lang="th"] .footer-label {
+  font-family: var(--font-thai-body), sans-serif;
+  letter-spacing: 0.06em;
 }
 
 h1 {
@@ -363,6 +374,97 @@ html[lang="th"] .journey-steps > li > p:last-child {
   inset: 0;
   cursor: grab;
   touch-action: pan-y;
+}
+
+.product-image-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  perspective: 1100px;
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--stage-accent) 16%, transparent) 0 25%, transparent 59%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.product-image-stage:active {
+  cursor: grabbing;
+}
+
+.product-render {
+  position: absolute;
+  inset: 3.5%;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  transform-origin: center;
+  animation: renderIn 0.6s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.product-render::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 80px rgba(255, 250, 240, 0.32);
+  pointer-events: none;
+}
+
+.product-render img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.stage-orbit {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--stage-accent) 46%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  inset: 13%;
+  transform: rotate(-16deg) scaleY(0.54);
+}
+
+.orbit-two {
+  inset: 4%;
+  border-style: dashed;
+  opacity: 0.45;
+  transform: rotate(24deg) scaleY(0.73);
+}
+
+.stage-product-name,
+.stage-interaction-note {
+  position: absolute;
+  z-index: 3;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stage-product-name {
+  right: 22px;
+  top: 20px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(247, 241, 232, 0.82);
+  color: var(--cocoa);
+  backdrop-filter: blur(8px);
+}
+
+.stage-interaction-note {
+  right: 22px;
+  bottom: 20px;
+  color: rgba(33, 26, 22, 0.5);
 }
 
 .canvas-wrap:active {
@@ -573,40 +675,42 @@ html[lang="th"] .journey-steps > li > p:last-child {
 }
 
 .flavor-swatch {
-  height: clamp(108px, 10vw, 136px);
+  position: relative;
+  height: clamp(178px, 19vw, 246px);
   margin-bottom: 3px;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   border-radius: 15px;
-  background: var(--card-accent);
+  background: #f4eadb;
 }
 
-.flavor-swatch i {
-  display: block;
-  background: var(--cream);
+.flavor-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02);
+  transition: transform 0.45s cubic-bezier(0.16, 0.84, 0.28, 1);
 }
 
-.swatch-mango i {
-  width: 70px;
-  height: 82px;
-  border-radius: 60% 60% 52% 52% / 70% 70% 44% 44%;
-  transform: rotate(18deg);
+.flavor-card:hover .flavor-swatch img {
+  transform: scale(1.075);
 }
 
-.swatch-pineapple i {
-  width: 70px;
-  height: 70px;
-  border: 15px solid var(--cream);
+.flavor-swatch > span {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  min-width: 34px;
+  min-height: 34px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background: transparent;
-}
-
-.swatch-dragon i {
-  width: 70px;
-  height: 70px;
-  border-radius: 9px;
-  transform: rotate(12deg);
+  background: var(--card-accent);
+  color: var(--cocoa);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .flavor-status {
@@ -1097,6 +1201,16 @@ html[lang="th"] .journey-steps > li > p:last-child {
   50% { transform: translateY(7px) rotate(2deg); }
 }
 
+@keyframes renderIn {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(-7deg) translateY(10px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 1040px) {
   .desktop-nav {
     display: none;
@@ -1243,7 +1357,7 @@ html[lang="th"] .journey-steps > li > p:last-child {
   }
 
   .flavor-swatch {
-    height: 120px;
+    height: min(74vw, 360px);
   }
 
   .journey-steps {

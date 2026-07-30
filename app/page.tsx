@@ -1,15 +1,12 @@
 "use client";
 
 import {
-  lazy,
-  Suspense,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
-
-const ProductStage = lazy(() => import("./ProductStage"));
+import ProductStage from "./ProductStage";
 
 type Lang = "en" | "th";
 
@@ -18,6 +15,7 @@ type Flavor = {
   name: string;
   accent: string;
   tint: string;
+  image: string;
   copy: Record<Lang, string>;
   ingredient: Record<Lang, string>;
 };
@@ -28,6 +26,7 @@ const flavors: Flavor[] = [
     name: "Golden Mango",
     accent: "#F5A623",
     tint: "#FDF4E4",
+    image: "/products/tropica-mango-v2.png",
     copy: {
       en: "Deep tropical sweetness with a bright, crispy finish.",
       th: "หวานเข้มแบบผลไม้เมืองร้อน ตัดด้วยความกรอบสดใส",
@@ -42,6 +41,7 @@ const flavors: Flavor[] = [
     name: "Bright Pineapple",
     accent: "#F4C542",
     tint: "#FCF7E4",
+    image: "/products/tropica-pineapple-v2.png",
     copy: {
       en: "Tangy, sunny and sharply satisfying.",
       th: "เปรี้ยวสดใส จบด้วยความกรอบคมชัด",
@@ -56,6 +56,7 @@ const flavors: Flavor[] = [
     name: "Dragon Fruit",
     accent: "#EF665B",
     tint: "#FDEDEB",
+    image: "/products/tropica-dragon-v2.png",
     copy: {
       en: "Delicate tropical flavor with a playful pink crunch.",
       th: "รสละมุนอ่อนโยน กับความกรอบสีชมพูสนุก ๆ",
@@ -399,28 +400,12 @@ export default function Home() {
 
           <figure className="product-figure">
             <div className="product-stage">
-              <Suspense
-                fallback={
-                  <div className="stage-fallback" aria-label="Loading 3D preview">
-                    <div
-                      className="fallback-pouch"
-                      style={{ "--pouch-color": flavor.accent } as CSSProperties}
-                    >
-                      <span className="fallback-seal" />
-                      <span className="fallback-label">
-                        <small>TROPICA CRISP</small>
-                        <strong lang="en">{flavor.name}</strong>
-                      </span>
-                    </div>
-                  </div>
-                }
-              >
-                <ProductStage
-                  accent={flavor.accent}
-                  flavorName={flavor.name}
-                  ariaLabel={copy.model}
-                />
-              </Suspense>
+              <ProductStage
+                accent={flavor.accent}
+                flavorName={flavor.name}
+                imageSrc={flavor.image}
+                ariaLabel={copy.model}
+              />
             </div>
             <figcaption>
               <span>{copy.model}</span>
@@ -479,8 +464,13 @@ export default function Home() {
                     aria-pressed={selected}
                     onClick={() => setFlavorIndex(index)}
                   >
-                    <span className={`flavor-swatch swatch-${item.id}`} aria-hidden="true">
-                      <i />
+                    <span className="flavor-swatch" aria-hidden="true">
+                      <img
+                        src={item.image}
+                        alt=""
+                        loading={index === 0 ? "eager" : "lazy"}
+                      />
+                      <span>0{index + 1}</span>
                     </span>
                     <span className="flavor-status">
                       {selected && <i aria-hidden="true" />}
